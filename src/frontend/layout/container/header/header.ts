@@ -34,7 +34,7 @@ export function appHeader(): void {
   canvasBg(stack);
   canvasEffects(stack);
   headerOverlay(stack);
-  toggleHeaderLogo(true); // 'false' hides logo img
+  toggleHeaderLogo(true); // 'false' hides logo background image
 }
 
 function stackContainer(appHeader: HTMLDivElement): HTMLDivElement {
@@ -49,11 +49,6 @@ function logoContainer(parent: HTMLDivElement): HTMLDivElement {
   const logo = document.createElement('div') as HTMLDivElement;
   logo.id = 'logo';
   logo.classList.add('logo');
-  const imgLight = document.createElement('img');
-  logo.appendChild(imgLight);
-  imgLight.id = 'header-logo'; // light-mode
-  imgLight.src = './src/assets/images/logo_audiodeity.svg';
-  imgLight.alt = 'AudioDeity Logo for light mode';
   parent.appendChild(logo);
   return logo;
 }
@@ -83,7 +78,7 @@ function headerOverlay(parent: HTMLDivElement): void {
  * Hide logo for canvas animation.
  */
 export function toggleHeaderLogo(visible: boolean): void {
-  const logo = document.getElementById('header-logo');
+  const logo = document.getElementById('logo');
   if (logo) {
     logo.classList.toggle('is-hidden', !visible);
   }

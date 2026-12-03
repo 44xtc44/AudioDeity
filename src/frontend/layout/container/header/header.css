@@ -62,6 +62,18 @@
 .logo {
   z-index: 1;
   /* background: rgba(0, 123, 255, 0.5); */
+
+  background-image: url('./src/assets/images/logo_audiodeity.svg');
+  background-size: contain; /* Ensures the entire SVG fits without cropping */
+  background-repeat: no-repeat;
+  background-position: center;
+
+  /* Optional: Make it responsive on small screens */
+  @media (max-width: 40rem) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 40 / 12.5; /* Maintains aspect ratio */
+  }
 }
 #canvas-bg {
   z-index: 2;
@@ -110,6 +122,6 @@
   top: 85px;
 }
 
-#header-logo.is-hidden {
+.logo.is-hidden {
   visibility: hidden;
 }
