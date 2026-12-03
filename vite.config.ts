@@ -3,32 +3,32 @@ import path from 'path';
 export default defineConfig({
   resolve: {
     alias: {
-      '@state': path.resolve(__dirname, './src/frontend/state'),
-      '@layout': path.resolve(__dirname, './src/frontend/layout'),
+      '@state': path.resolve(import.meta.dirname, './src/frontend/state'),
+      '@layout': path.resolve(import.meta.dirname, './src/frontend/layout'),
       '@controls': path.resolve(
-        __dirname,
+        import.meta.dirname,
         './src/frontend/layout/app_controls',
       ),
       '@header': path.resolve(
-        __dirname,
-        './src/frontend/layout/app__container/app_header',
+        import.meta.dirname,
+        './src/frontend/layout/container/app_header',
       ),
       '@playlist': path.resolve(
-        __dirname,
-        './src/frontend/layout/app__container/app_playlist',
+        import.meta.dirname,
+        './src/frontend/layout/container/app_playlist',
       ),
       '@bottomSheet': path.resolve(
-        __dirname,
-        './src/frontend/layout/app__container/app__bottom-sheet',
+        import.meta.dirname,
+        './src/frontend/layout/container/bottom-sheet',
       ),
-      '@core': path.resolve(__dirname, './src/core'),
+      '@core': path.resolve(import.meta.dirname, './src/core'),
       '@tsTypes': path.resolve(
-        __dirname,
-        './src/frontend/layout/app__container/types',
+        import.meta.dirname,
+        './src/frontend/layout/container/types',
       ),
       '@utils': path.resolve(
-        __dirname,
-        './src/frontend/layout/app__container/utils',
+        import.meta.dirname,
+        './src/frontend/layout/container/utils',
       ),
     },
   },

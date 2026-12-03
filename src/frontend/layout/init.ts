@@ -1,8 +1,8 @@
-import { appContainer } from './app__container/app__container';
-import { appHeader } from './app__container/app__header/app__header';
-import { appPlaylist } from './app__container/app__playlist/app__playlist';
-import { appButtons } from './app__container/app__controls/app__controls';
-import { bottomSheet } from './app__container/app__bottom-sheet/app__bottomSheet';
+import { appContainer } from './container/container';
+import { appHeader } from './container/header/header';
+import { appPlaylist } from './container/playlist/playlist';
+import { appButtons } from './container/controls/controls';
+import { bottomSheet } from './container/bottom-sheet/bottomSheet';
 
 export async function initApp(): Promise<void> {
   const isReady: boolean = await appContainer();

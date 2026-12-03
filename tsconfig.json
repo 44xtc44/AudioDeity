@@ -13,15 +13,13 @@
     "paths": {
       "@state/*": ["src/frontend/state/*"],
       "@layout/*": ["src/frontend/layout/*"],
-      "@controls/*": ["src/frontend/layout/app__container/app_controls/*"],
-      "@header/*": ["src/frontend/layout/app__container/app_header/*"],
-      "@playlist/*": ["src/frontend/layout/app__container/app_playlist/*"],
-      "@bottomSheet/*": [
-        "src/frontend/layout/app__container/app__bottom-sheet/*"
-      ],
+      "@controls/*": ["src/frontend/layout/container/app_controls/*"],
+      "@header/*": ["src/frontend/layout/container/app_header/*"],
+      "@playlist/*": ["src/frontend/layout/container/app_playlist/*"],
+      "@bottomSheet/*": ["src/frontend/layout/container/bottom-sheet/*"],
       "@core/*": ["src/core/*"],
-      "@tsTypes/*": ["src/frontend/layout/app__container/types/*"],
-      "@utils/*": ["src/frontend/layout/app__container/utils/*"]
+      "@tsTypes/*": ["src/frontend/layout/container/types/*"],
+      "@utils/*": ["src/frontend/layout/container/utils/*"]
     },
 
     /* Bundler mode */

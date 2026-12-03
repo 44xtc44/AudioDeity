@@ -5,7 +5,7 @@
   --btn-text: rgba(235, 230, 210, 0.9); /* Dirty Cream */
   --big-play-btn: rgba(92, 255, 103, 0.9); /* Lemon Lime #5cff67 */
   --background: rgba(20, 20, 25, 0.5); /* Deep Charcoal, around the app */
-  --app__playlist-item: rgba(235, 230, 210, 0.9); /* Dirty Cream */
+  --playlist-item: rgba(235, 230, 210, 0.9); /* Dirty Cream */
 }
 
 html,
@@ -28,7 +28,7 @@ body {
     --btn-text: rgba(235, 230, 210, 0.7); /* Dirty Cream */
     --big-play-btn: rgba(0, 250, 154, 0.7); /* Guppie Green */
     --background: #1b1b1b;
-    --app__playlist-item: rgba(235, 230, 210, 0.7);
+    --playlist-item: rgba(235, 230, 210, 0.7);
   }
   img {
     /* Dims the image, but with fully opaque. */
