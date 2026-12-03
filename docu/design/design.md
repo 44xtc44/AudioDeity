@@ -88,45 +88,45 @@ Next code block is the project component structure. Do not modify it, just analy
 ```bash
 Layout tree:
 app (global main component) directory mirror /src/frontend/layout/
-└── app__container
-    ├── app__header
-    │   └── app__header-stack
-    │       ├── app__logo
-    │       ├── app__canvas-bg
-    │       ├── app__canvas-effects
-    │       └── app__header-overlay
+└── container
+    ├── header
+    │   └── header-stack
+    │       ├── logo
+    │       ├── canvas-bg
+    │       ├── canvas-effects
+    │       └── header-overlay
     │
-    ├── app__controls
-    │   |─── app__menu-bar
-    │   |    └── app__menu-play
-    │   |    |   ├── app__btn app__btn--play (with task/state-modifier)
-    │   |    |   └── app__btn app__btn--skip
+    ├── controls
+    │   |─── menu-bar
+    │   |    └── menu-play
+    │   |    |   ├── btn btn--play (with task/state-modifier)
+    │   |    |   └── btn btn--skip
     |   |    |
-    │   |    ├── app__menu-playlist
-    │   |    │   ├── app__btn app__btn--add
-    │   |    │   └── app__btn app__btn--menu
+    │   |    ├── menu-playlist
+    │   |    │   ├── btn btn--add
+    │   |    │   └── btn btn--menu
     |   |    |
-    │   |    └── app__menu-service
-    │   │        ├── app__btn app__btn--audio
-    │   │        └── app__btn app__btn--info
+    │   |    └── menu-service
+    │   │        ├── btn btn--audio
+    │   │        └── btn btn--info
     │   │
-    │   └── app__title-bar
-    │       ├── app__btn app__btn--hashtag
-    │       ├── app__btn app__btn--current
-    │       ├── app__btn app__btn--edit
-    │       ├── app__btn app__btn--shuffle
-    │       ├── app__btn app__btn--repeat
-    │       └── app__btn app__btn--density
+    │   └── title-bar
+    │       ├── btn btn--hashtag
+    │       ├── btn btn--current
+    │       ├── btn btn--edit
+    │       ├── btn btn--shuffle
+    │       ├── btn btn--repeat
+    │       └── btn btn--density
     |
-    ├── app__playlist
-    │   └── app__playlist-card
-    │       └── app__playlist-list
-    │           ├── app__playlist-item-wrapper
-    │           │    └── app__playlist-item
-    │           └── app__playlist-item-wrapper
-    │                └── app__playlist-item
+    ├── playlist
+    │   └── playlist-card
+    │       └── playlist-list
+    │           ├── playlist-item-wrapper
+    │           │    └── playlist-item
+    │           └── playlist-item-wrapper
+    │                └── playlist-item
     │
-    └── app__bottom-sheet (with state-modifier, i.e. app__bottom-sheet--open)
+    └── bottom-sheet (with state-modifier, i.e. bottom-sheet--open)
 ```
 
 ### Key Directories
@@ -136,9 +136,9 @@ app (global main component) directory mirror /src/frontend/layout/
 - `./src/frontend/utils/` helper modules for all components, i.e. button creator
 - `./src/frontend/pre_init/` fail before 'init_app()', check DB, private mode, ...
 - `./src/frontend/layout/` root of the component layout tree
-- `./src/frontend/layout/app__header/` layer (z-index); image(1), two canvas(2)(3), overlay(4)
-- `./src/frontend/layout/app__controls/` buttons arranged in two grids
-- `./src/frontend/layout/app__playlist/` grid, flex container with hundreds of titles to scroll
+- `./src/frontend/layout/header/` layer (z-index); image(1), two canvas(2)(3), overlay(4)
+- `./src/frontend/layout/controls/` buttons arranged in two grids
+- `./src/frontend/layout/playlist/` grid, flex container with hundreds of titles to scroll
 
 - `./src/frontend/assets/styles/` critical app start styles
 
@@ -156,18 +156,18 @@ A Doc-strings example for code comment is shown below<br>
 
 ```JavaScript
 /**
- * @component App__header
- * @requires ./app__header.css
+ * @component header
+ * @requires ./header.css
  *
  * @layout-notes
- * Implements the .app__header-stack.
+ * Implements the .header-stack.
  * Stack logo and multiple canvas elements via CSS 3D-Stacking (z-index).
  *
  * STACKING-ORDER (from back to front):
- * 1. .app__logo           [z-index: 1] -> Base (hide via .is-hidden)
- * 2. #app__canvas-bg      [z-index: 2] -> Static background / particles-basic-noise
- * 3. #app__canvas-effects [z-index: 3] -> Audio-Visualizer Effect (waves, lightnings)
- * 4. .app__header-overlay [z-index: 4] -> UI-Text, Filter or Dimmings
+ * 1. .logo           [z-index: 1] -> Base (hide via .is-hidden)
+ * 2. #canvas-bg      [z-index: 2] -> Static background / particles-basic-noise
+ * 3. #canvas-effects [z-index: 3] -> Audio-Visualizer Effect (waves, lightnings)
+ * 4. .header-overlay [z-index: 4] -> UI-Text, Filter or Dimmings
  */
 ```
 
