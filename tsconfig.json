@@ -3,7 +3,12 @@
     "target": "es2023",
     "module": "esnext",
     "lib": ["ES2023", "DOM"],
-    "types": ["vite/client"],
+    "types": [
+      "vitest/globals",
+      "vite/client",
+      "node",
+      "@testing-library/jest-dom"
+    ],
     "allowArbitraryExtensions": true,
     "skipLibCheck": true,
     "outDir": "outdir" /* debugger, outdir dir must be there */,
@@ -12,12 +17,12 @@
     "baseUrl": ".",
     "paths": {
       "@state/*": ["src/frontend/state/*"],
+      "@core/*": ["src/frontend/core/*"],
       "@layout/*": ["src/frontend/layout/*"],
       "@controls/*": ["src/frontend/layout/container/app_controls/*"],
       "@header/*": ["src/frontend/layout/container/app_header/*"],
       "@playlist/*": ["src/frontend/layout/container/app_playlist/*"],
       "@bottomSheet/*": ["src/frontend/layout/container/bottom-sheet/*"],
-      "@core/*": ["src/core/*"],
       "@tsTypes/*": ["src/frontend/layout/container/types/*"],
       "@utils/*": ["src/frontend/layout/container/utils/*"]
     },
@@ -36,7 +41,7 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src/**/*"],
+  "include": ["src/**/*", "tests/**/*", "vitest.setup.ts"],
 
   /* Typedoc */
   "excludeNotDocumented": true,

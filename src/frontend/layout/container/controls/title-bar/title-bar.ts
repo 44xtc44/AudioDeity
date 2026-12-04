@@ -15,14 +15,13 @@
  * path @shortener config!!!
  * grid overview in docu
  *
- * Don't whine, fight!
  */
 
 import './title-bar.css';
 
-import { buttonToBar } from '../../utils/controlsButtons.js';
-import { buttonXML } from '../../utils/buttonSVGs.js';
-import type { BtnDataMap } from '../../types/menu-bar_types.js';
+import { buttonToBar } from '@utils/controlsButtons.js';
+import { buttonXML } from '@utils/buttonSVGs.js';
+import type { BtnDataMap } from '@tsTypes/menu-bar_types.js';
 
 const titleBarBtns: BtnDataMap = {
   1: {
