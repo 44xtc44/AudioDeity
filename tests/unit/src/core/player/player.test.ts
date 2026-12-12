@@ -3,11 +3,11 @@
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-let player: typeof import('@core/player/player').player;
+let player: typeof import('@core/service/player/player').player;
 
 beforeEach(async () => {
   vi.resetModules();
-  const mod = await import('@core/player/player');
+  const mod = await import('@core/service/player/player');
   player = mod.player;
 });
 
@@ -20,7 +20,13 @@ describe('player', () => {
   it('emits to subscribers', () => {
     const fn = vi.fn();
     player.subscribe(fn);
-    player.play({ id: '1', title: 'Song' });
+    player.play({
+      583503: {
+        title: 'sad Song',
+        mimeType: 'mpeg',
+        blob: [new Blob() /*next blob part*/],
+      },
+    });
     expect(fn).toHaveBeenCalled();
   });
 });

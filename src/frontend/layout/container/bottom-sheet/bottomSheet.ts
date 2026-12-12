@@ -83,8 +83,7 @@ export function toggleBottomSheets() {
  * Attached container will be destroyed and garbage collected.
  */
 export function clearAnchor() {
-  console.log('-> in clear anchor');
-  const anchor = document.getElementById('sheets-anchor') as HTMLDivElement;
+  const anchor = document.getElementById('sheets-anchor');
   if (anchor) {
     anchor.innerHTML = '';
   }

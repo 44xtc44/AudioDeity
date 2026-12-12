@@ -49,13 +49,13 @@ Multiple DB schema version requests and upgrades where also necessary (onupgrade
 Each browser comes with an **IndexedDB** Database.<br>
 We can use it to back up app state, and store File data (blobs) as well as File metadata.
 
-Approach is to use one single Database (AudioDeityDB) containing multiple Object Stores (which act like tables in relational databases).
+Approach is to use one single Database containing multiple Object Stores (which act like tables in relational databases).
 
 ```Sketch
-📦 AudioDeityDB (Single Connection Instance)
- ┣ 📂 app_settings      --> Key-Value store for volume, equalizer presets, etc.
- ┣ 📂 playlists         --> Stores complete playlist metadata and structure for super search.
- ┗ 📂 tracks            --> Stores the actual File Blobs, decoupled from playlists.
+📦 AppDB (Single Connection Instance)
+ ┣ 📂 state      - Mirrors App state: player is-loaded, canvas animation
+ ┣ 📂 playlists  - Playlist metadata
+ ┗ 📂 tracks     - File name, size, codec (binaries stored in OPFS DB)
 ```
 
 ### This Single Database design advantage
@@ -182,7 +182,7 @@ Consider tags like:
 
 ```Bash
 git add .
-git commit -m "update docu"
+git commit -m "update docs"
 git tag -a prototype-v1 -m "prototype has only mocks"
 git push -u origin dev --tags # without --tags push disposes the tag
 ```

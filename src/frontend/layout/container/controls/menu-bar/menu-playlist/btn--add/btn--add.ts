@@ -1,4 +1,6 @@
+import './btn--add.css';
 import { toggleBottomSheets } from '@bottomSheet/bottomSheet';
+import { renderAddTracksSheet } from './addTracksSheet';
 
 export function menuAddPlaylist(btnId: string): void {
   const addBtn = document.getElementById(btnId) as HTMLDivElement;
@@ -19,5 +21,7 @@ function maintainPlaylist(): void {
     container.appendChild(heading);
 
     anchor.appendChild(container);
+
+    renderAddTracksSheet(anchor);
   }
 }

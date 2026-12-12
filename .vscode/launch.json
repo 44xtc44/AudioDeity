@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Debug Vite App",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/src",
+      "sourceMaps": true, // translate ts code
+      "runtimeArgs": ["--disable-infobars"],
+      // npx playwright install --dry-run; shows future path to local installed browser
+      // npx playwright install chromium; pw installs in .cache; folders full, headless shell
+      "runtimeExecutable": "/home/trance/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome",
+      "serverReadyAction": {
+        "action": "debugWithChrome",
+        "killOnServerStop": true
+      },
+      // kill stale profile if browser hangs: rm -rf .vscode/chrome-profile
+      "userDataDir": "${workspaceFolder}/.vscode/chrome-profile"
+    }
+  ]
+}

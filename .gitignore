@@ -3,11 +3,11 @@
 
 temp/
 public/
-docs/
 ### allow only design ###
-**/docu/*
-!**docu/design/
+**/docs/*
+!**docs/design/
 ###
+chrome-profile/
 
 .claude/
 

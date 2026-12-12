@@ -19,9 +19,9 @@
       "@state/*": ["src/frontend/state/*"],
       "@core/*": ["src/frontend/core/*"],
       "@layout/*": ["src/frontend/layout/*"],
-      "@controls/*": ["src/frontend/layout/container/app_controls/*"],
-      "@header/*": ["src/frontend/layout/container/app_header/*"],
-      "@playlist/*": ["src/frontend/layout/container/app_playlist/*"],
+      "@controls/*": ["src/frontend/layout/container/controls/*"],
+      "@header/*": ["src/frontend/layout/container/header/*"],
+      "@playlist/*": ["src/frontend/layout/container/playlist/*"],
       "@bottomSheet/*": ["src/frontend/layout/container/bottom-sheet/*"],
       "@tsTypes/*": ["src/frontend/layout/container/types/*"],
       "@utils/*": ["src/frontend/layout/container/utils/*"]

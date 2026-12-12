@@ -31,15 +31,15 @@
 /* The panel containing your options */
 .sheet-content {
   position: relative;
-
   width: 100%;
   max-width: 100%;
 
-  background: #181818;
+  background: #1a1a1a;
   color: inherit;
   max-width: 100%;
-  max-height: 80vh; /* Prevents overflow on short phone screens */
+  max-height: 85vh; /* Prevents overflow on short phone screens */
   border-radius: 16px 16px 0 0; /* Rounded top corners like native iOS/Android */
+  border-top: 1px solid #2e2e2e;
   padding: 20px;
   box-sizing: border-box;
 

@@ -47,9 +47,9 @@ This project is built using **Vite** and pure **Vanilla TypeScript**. The goal i
 
 ## Project documents
 
-- [→ Architecture document](/docu/design/architecture.md)<br>
-- [→ Design document](/docu/design/design.md)<br>
-- [→ Implementation document](/docu/design/implementation.md)
+- [→ Architecture document](/docs/design/architecture.md)<br>
+- [→ Design document](/docs/design/design.md)<br>
+- [→ Implementation document](/docs/design/implementation.md)
 
 ## Installation & Setup
 
@@ -95,3 +95,4 @@ To end the prototype phase:
 - Docs Checker pre-commit
 - Grid global overview (grid-system.md) and in respective folders /layout
 - Tests for /layout
+- "add--btn" progress bars need fixed height; pre-calculate sheet full height, add-- element height

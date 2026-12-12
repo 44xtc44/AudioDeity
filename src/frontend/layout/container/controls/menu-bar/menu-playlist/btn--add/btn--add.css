@@ -1,0 +1,193 @@
+.add-playlist-container {
+  position: relative;
+  height: 100%;
+  bottom: 2px;
+}
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.25rem 0 1rem;
+}
+
+.sheet-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #f3f4f6;
+}
+
+.sheet-close-btn {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  font-size: 1.1rem;
+  padding: 0.4rem;
+  cursor: pointer;
+}
+
+.sheet-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.file-drop-btn {
+  display: block;
+  text-align: center;
+  padding: 0.75rem;
+  border: 1px dashed #3f3f46;
+  border-radius: 8px;
+  background: #18181b;
+  color: #e4e4e7;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sheet-text-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid #2e2e2e;
+  background: #121212;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+}
+
+.sheet-text-input:focus {
+  outline: none;
+  border-color: #22c55e;
+}
+
+.sheet-track-list {
+  height: 30vh;
+  max-height: 38vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.sheet-track-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  background: #1c1c1c;
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sheet-track-row.is-selected {
+  background: #17261c;
+  border-color: #22c55e;
+}
+
+.sheet-track-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.sheet-track-title {
+  font-size: 0.92rem;
+  color: #f3f4f6;
+  font-weight: 500;
+}
+
+.sheet-track-meta {
+  font-size: 0.78rem;
+  color: #9ca3af;
+}
+
+.sheet-checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #52525b;
+  display: inline-block;
+}
+
+.sheet-track-row.is-selected .sheet-checkbox {
+  background: #22c55e;
+  border-color: #22c55e;
+}
+
+.sheet-submit-btn {
+  width: 100%;
+  padding: 0.85rem;
+  border: none;
+  border-radius: 8px;
+  background: #22c55e;
+  color: #090d0a;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.sheet-submit-btn:disabled {
+  background: #27272a;
+  color: #71717a;
+  cursor: not-allowed;
+}
+
+/* Wrapper around browse button + status bar */
+.upload-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.upload-status {
+  display: none; /* Hidden until upload starts */
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.upload-status.is-active {
+  display: flex;
+}
+
+.upload-status-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: #9ca3af;
+}
+
+.upload-bar-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: #27272a;
+  overflow: hidden;
+}
+
+.upload-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: #22c55e;
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+/* Indeterminate animation when exact byte progress isn't available */
+.upload-bar-fill.is-indeterminate {
+  width: 35%;
+  animation: sheet-slide 1.1s infinite ease-in-out;
+}
+
+@keyframes sheet-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}

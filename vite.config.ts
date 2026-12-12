@@ -1,9 +1,12 @@
 import { defineConfig } from 'vitest/config'; // get defineConfig 'test' working
 import path from 'path';
 export default defineConfig({
+  build: {
+    sourcemap: true, // for F5 vscode debugger, or 'inline' | 'hidden'
+  },
   test: {
     globals: true,
-    environment: 'jsdom', // Use 'node' for pure backend/unit logic
+    environment: 'happy-dom', // string on top '//@vitest-environment jsdom', fallback to jsdom in test file
     setupFiles: './vitest.setup.ts', // Optional: for custom matchers like @testing-library/jest-dom
     coverage: {
       provider: 'v8', // or 'istanbul'
@@ -17,15 +20,15 @@ export default defineConfig({
       '@layout': path.resolve(import.meta.dirname, './src/frontend/layout'),
       '@controls': path.resolve(
         import.meta.dirname,
-        './src/frontend/layout/app_controls',
+        './src/frontend/layout/controls',
       ),
       '@header': path.resolve(
         import.meta.dirname,
-        './src/frontend/layout/container/app_header',
+        './src/frontend/layout/container/header',
       ),
       '@playlist': path.resolve(
         import.meta.dirname,
-        './src/frontend/layout/container/app_playlist',
+        './src/frontend/layout/container/playlist',
       ),
       '@bottomSheet': path.resolve(
         import.meta.dirname,

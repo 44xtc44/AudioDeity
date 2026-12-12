@@ -1,0 +1,49 @@
+// dump into dev console
+// Root access: Call navigator.storage.getDirectory() to get a FileSystemDirectoryHandle for the OPFS root (secure context only). ⁠
+// Traversal: Iterate entries with for await…of dirHandle.entries(), distinguishing files (kind === 'file') from directories (kind === 'directory'). ⁠
+// File contents: For each file, call handle.getFile() then file.text() or file.arrayBuffer() to read its data.
+// Here is a minimal script you can paste into Chrome DevTools:
+
+/**
+ *
+ * @param dir
+ * @param path
+ * dumpOPFS(dir, path = '') dumps all dirs and files
+ */
+
+async function dumpOPFS(dir, path = 'audio-tracks') {
+  for await (const [name, handle] of dir.entries()) {
+    const p = path ? `${path}/${name}` : name;
+    if (handle.kind === 'file') {
+      const file = await handle.getFile();
+      console.log(`File: ${p} (${file.size} bytes)`);
+      // To dump text contents:
+      // console.log(await file.text());
+    } else {
+      console.log(`Dir:  ${p}/`);
+      await dumpOPFS(handle, p);
+    }
+  }
+}
+
+const root = await navigator.storage.getDirectory();
+await dumpOPFS(root);
+
+/**
+ * Fastest: wipe the whole OPFS in one call
+ */
+// eslint-disable-line @typescript-eslint/no-unsafe-argument
+await (await navigator.storage.getDirectory()).remove({ recursive: true });
+
+/**
+ * Fallback FireFox: catch ...
+ * remove one database directory (e.g. audio-tracks/) and keep other OPFS files:
+ * SLOW
+ * can fail in Firefox on directories with very deep nesting
+ * (several hundred levels). ⁠
+ * For those edge cases you need a depth-limited loop that removes
+ * from the leaves up. For a typical DB or a few top-level folders,
+ * the simple approach above is fine.
+ */
+const rootB = await navigator.storage.getDirectory();
+await rootB.removeEntry('audio-tracks', { recursive: true });

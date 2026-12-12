@@ -13,7 +13,7 @@
  * TODO!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
  * Checker install!
  * path @shortener config!!!
- * grid overview in docu
+ * grid overview in docs
  *
  */
 

@@ -1,0 +1,13 @@
+{
+  "recommendations": [
+    "esbenp.prettier-vscode",
+    "0xtanzim.filetree-pro",
+    "bierner.markdown-mermaid",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "ltex-plus.vscode-ltex-plus",
+    "ms-playwright.playwright",
+    "searking.preview-vscode"
+  ],
+  "unwantedRecommendations": ["vscjava.vscode-java-pack"]
+}
