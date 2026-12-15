@@ -18,12 +18,33 @@
 }
 
 .sheet-close-btn {
-  background: transparent;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  background: none;
   border: none;
-  color: #9ca3af;
-  font-size: 1.1rem;
-  padding: 0.4rem;
   cursor: pointer;
+}
+.sheet-close-btn::before,
+.sheet-close-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 3px;
+  background: #9ca3af;
+  transition: background 0.2s;
+}
+.sheet-close-btn::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.sheet-close-btn::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+.sheet-close-btn:hover::before,
+.sheet-close-btn:hover::after {
+  background: #ac252b;
 }
 
 .sheet-input-group {

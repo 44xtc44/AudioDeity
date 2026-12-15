@@ -1,4 +1,4 @@
-import type { TrackItem } from './types';
+import type { TrackItem } from '../playlist/types';
 
 // Cache active Object URLs by OPFS path to prevent duplicate reads & memory bloat
 const activeObjectUrls = new Map<string, string>();

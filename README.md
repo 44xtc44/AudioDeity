@@ -53,7 +53,13 @@ This project is built using **Vite** and pure **Vanilla TypeScript**. The goal i
 
 ## Installation & Setup
 
-This repository uses a strict dependency lock to ensure the project builds identically now, at release, and in the future.
+This repository uses a strict "npm" dependency lock to ensure the project builds identically now, at release, and in the future.
+
+Clone the repo. To check out "dev" remote branch:
+
+```bash
+git switch dev
+```
 
 ### For Future Users / Production Deploys
 

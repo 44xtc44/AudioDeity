@@ -1,4 +1,4 @@
-import type { TrackItem } from './types';
+import type { TrackItem } from '../playlist/types';
 import { revokeOPFSAudioUrl } from './opfsPlayback';
 
 export interface StoredPlaylist {

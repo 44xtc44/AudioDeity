@@ -29,9 +29,11 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
 
-  // ESLint so konfigurieren, dass es beim Speichern Auto-Fixes ausführt
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit"
+    // ESLint Auto-Fixes
+    "source.fixAll.eslint": "explicit",
+    // Imports auto-sort
+    "source.organizeImports": "explicit"
   },
 
   // Stellt sicher, dass das neue ESLint Flat-Config-Format genutzt wird

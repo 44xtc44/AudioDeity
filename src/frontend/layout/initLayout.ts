@@ -1,10 +1,16 @@
+// initLayout.ts
+
+/**
+ * Startup Wiring layout on initial load.
+ */
+
+import { bottomSheet } from './container/bottom-sheet/bottomSheet';
 import { appContainer } from './container/container';
+import { appButtons } from './container/controls/controls';
 import { appHeader } from './container/header/header';
 import { appPlaylist } from './container/playlist/playlist';
-import { appButtons } from './container/controls/controls';
-import { bottomSheet } from './container/bottom-sheet/bottomSheet';
 
-export async function initApp(): Promise<void> {
+export async function initLayout(): Promise<void> {
   const isReady: boolean = await appContainer();
   if (!isReady) {
     throw new Error('initApp failed.');

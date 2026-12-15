@@ -1,14 +1,14 @@
 // @vitest-environment happy-dom
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import 'fake-indexeddb/auto';
 import {
-  savePlaylist,
-  getPlaylistById,
-  getAllPlaylists,
   appendTracksToPlaylist,
-  removeTrackFromPlaylist,
   deletePlaylist,
-} from '@controls/menu-bar/menu-playlist/btn--add/indexedDbStorage';
+  getAllPlaylists,
+  getPlaylistById,
+  removeTrackFromPlaylist,
+  savePlaylist,
+} from '@core/service/infrastructure/indexedDbStorage';
+import 'fake-indexeddb/auto';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 describe('indexedDbStorage', () => {
   const removeEntrySpy = vi.fn().mockResolvedValue(undefined);

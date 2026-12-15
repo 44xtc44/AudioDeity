@@ -4,9 +4,9 @@
  */
 
 // @vitest-environment happy-dom
-import { describe, it, expect, vi } from 'vitest';
-import { createTrackList } from '@controls/menu-bar/menu-playlist/btn--add/trackList';
-import type { TrackItem } from '@controls/menu-bar/menu-playlist/btn--add/types';
+import { createTrackList } from '@core/service/playlist/trackList';
+import type { TrackItem } from '@core/service/playlist/types';
+import { describe, expect, it, vi } from 'vitest';
 
 const mockTracks: TrackItem[] = [
   { id: 't-1', title: 'Ambient Intro', duration: '02:14' },

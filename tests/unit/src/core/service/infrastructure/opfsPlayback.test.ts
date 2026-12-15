@@ -5,7 +5,7 @@ import {
   attachTrackToAudioElement,
   revokeOPFSAudioUrl,
   revokeAllOPFSAudioUrls,
-} from '@controls/menu-bar/menu-playlist/btn--add/opfsPlayback';
+} from '@core/service/infrastructure/opfsPlayback';
 
 describe('opfsPlayback', () => {
   const createObjectURLSpy = vi.fn(() => 'blob:http://localhost/mock-audio-1');

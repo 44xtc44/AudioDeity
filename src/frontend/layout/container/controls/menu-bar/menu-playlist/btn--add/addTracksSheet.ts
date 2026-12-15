@@ -1,17 +1,26 @@
 import { toggleBottomSheets } from '@bottomSheet/bottomSheet';
 
-import { fetchAvailableTracks, saveFileToOPFS } from './opfsStorage';
+import {
+  savePlaylist,
+  getAllPlaylists,
+} from '@core/service/infrastructure/indexedDbStorage';
+import {
+  fetchAvailableTracks,
+  saveFileToOPFS,
+} from '@core/service/infrastructure/opfsStorage';
+import { createTrackList } from '@core/service/playlist/trackList';
+import type { PlaylistAddedDetail } from '@core/service/playlist/types';
 import { createProgressBar } from './progressBar';
-import { createTrackList } from './trackList';
-import { savePlaylist } from './indexedDbStorage';
-import type { PlaylistAddedDetail } from './types';
+import { getStorageQuotaReport } from '@core/service/infrastructure/opfsMaintenance';
+import { attachTrackToAudioElement } from '@core/service/infrastructure/opfsPlayback';
+import { audioEl } from '@layout/initEngine';
 
 export async function renderAddTracksSheet(
   container: HTMLElement,
 ): Promise<void> {
   container.innerHTML = '';
-
-  const availableTracks = await fetchAvailableTracks('test');
+  // dev view fetchAvailableTracks('test')
+  const availableTracks = await fetchAvailableTracks();
   const selectedIds = new Set<string>();
   let userEditedName = false;
 
@@ -29,7 +38,6 @@ export async function renderAddTracksSheet(
 
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
-  closeBtn.textContent = '✕';
   closeBtn.className = 'sheet-close-btn';
   closeBtn.setAttribute('aria-label', 'Close sheet');
   closeBtn.onclick = () => {
@@ -69,7 +77,7 @@ export async function renderAddTracksSheet(
   uploadZone.append(browseProgress.element, fileLabel);
   inputGroup.append(playlistNameInput, uploadZone);
 
-  // 3. Footer & Stage 2 Progress
+  // 3. Footer & Stage 2 Progress bars
   const footer = document.createElement('div');
   footer.className = 'sheet-footer';
 
@@ -165,17 +173,29 @@ export async function renderAddTracksSheet(
         }
       }
 
+      const playlistId = Date.now().toString();
       await savePlaylist({
-        id: Date.now().toString(),
+        id: playlistId,
         name: playlistName,
         tracks: availableTracks,
       });
-      // Needs saveProgress.update like opfs? Or idb is fast enough to fake it.
+      // fake status bar.
       saveProgress.update(true, 'Saving playlist to IndexedDB...', 100);
+      const plists = await getAllPlaylists();
+      console.log(`pList-> `, plists);
+      const storageReport = await getStorageQuotaReport();
+      console.log(`storageReport-> `, storageReport);
+
+      /**
+       * play automatic, one title
+       */
+
+      attachTrackToAudioElement(audioEl, availableTracks[0]);
+      console.log('getAllPlaylists->', getAllPlaylists());
 
       window.dispatchEvent(
         new CustomEvent<PlaylistAddedDetail>('playlist:tracks-added', {
-          detail: { playlistName, tracks: chosen },
+          detail: { playlistId: playlistId, playlistName, tracks: chosen },
         }),
       );
     } catch {

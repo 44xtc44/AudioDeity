@@ -1,4 +1,4 @@
-import type { TrackItem } from './types';
+import type { TrackItem } from '../playlist/types';
 
 export async function fetchAvailableTracks(
   test?: string,
